@@ -1,4 +1,4 @@
-# MysticGSI Telegram Bot
+# Telegram GSI Builder Bot
 
 Telegram bot that builds GSIs with [MysticGSI](https://github.com/MysticGSI/mysticgsi) and uploads the result to Pixeldrain and/or SourceForge.
 
@@ -10,9 +10,9 @@ Telegram bot that builds GSIs with [MysticGSI](https://github.com/MysticGSI/myst
 /cancel
 ```
 
-Example: `/build my_gsi https://example.com/fw.zip ColorOS`
+Example: `/build my_gsi https://example.com/fw.zip coloros`
 
-This runs `.venv/bin/python cli.py build my_gsi <link> --type ColorOS --compress` inside your MysticGSI folder. Output is read from `<MYSTICGSI_DIR>/out/<gsiname>`.
+This runs `.venv/bin/python cli.py build my_gsi <link> --type coloros --compress` inside your MysticGSI folder. Output is read from `<MYSTICGSI_DIR>/out/<gsiname>`.
 
 ## Setup
 
@@ -42,5 +42,4 @@ Telegram bots can't send files over 50 MB, so the bot posts links instead.
 
 - Only user IDs in `ALLOWED_USERS` can use the bot.
 - One build runs at a time.
-- Delete old folders in `out/` after uploading to save disk space.
-- Not tested against every MysticGSI version; if the CLI changes, edit `build_cmd()`.
+- Delete old builds in `out/` after uploading to save disk space.
