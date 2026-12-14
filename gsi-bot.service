@@ -1,0 +1,16 @@
+# Copy to /etc/systemd/system/gsi-bot.service, edit User and paths, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now gsi-bot
+[Unit]
+Description=MysticGSI Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/gsi-bot
+ExecStart=/home/ubuntu/gsi-bot/.venv/bin/python gsi_bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
